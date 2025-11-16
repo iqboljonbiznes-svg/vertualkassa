@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VIRTUAL MOB KASSA SERVIS</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="header topbar">
+    <div class="brand-left">
+      <img src="assets/logo.png" alt="logo" class="logo"/>
+      <div class="brand-text">VIRTUAL MOB KASSA SERVIS</div>
+    </div>
+    <div class="brand-right">
+      <div class="admin-row">
+        <div class="admin-label"><strong>Admin:</strong> <span id="adminLabel">Iqboljon Mutalibov</span></div>
+        <button class="btn logout" id="btnLogout">Chiqish</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Statistics panel -->
+  <section class="stats-row container">
+    <div class="stat card">
+      <div class="stat-title">Jami tadbirkorlar</div>
+      <div class="stat-value" id="statTotal">0</div>
+    </div>
+    <div class="stat card">
+      <div class="stat-title">Jami balans (so'm)</div>
+      <div class="stat-value" id="statBalance">0</div>
+    </div>
+    <div class="stat card">
+      <div class="stat-title">Abonent tolov topshirmaganlar</div>
+      <div class="stat-value" id="statZero">0</div>
+    </div>
+    <div class="stat card">
+      <div class="stat-title">Muddat yaqin</div>
+      <div class="stat-value" id="statDue">0</div>
+    </div>
+  </section>
+
+  <main class="container main-grid">
+    <!-- Left: controls -->
+    <div class="controls card">
+      <div class="search-filter">
+        <input id="search" type="text" placeholder="Qidirish: ism, kassa raqam, modul, telefon..." />
+        <select id="filterStatus">
+          <option value="all">Barchasi</option>
+          <option value="active">Aktiv</option>
+          <option value="inactive">Noaktiv</option>
+        </select>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn primary" id="btnAdd">Yangi tadbirkor qo'shish</button>
+        <button class="btn ghost" id="btnExportJSON">JSON eksport</button>
+        <label class="btn ghost file-label">JSON import <input id="importFile" class="file-input" type="file" accept="application/json" /></label>
+        <button class="btn" id="btnSaveDisk">Fayl sifatida saqlash</button>
+        <button class="btn ghost" id="btnPortable">Portativ HTML yaratish</button>
+      </div>
+    </div>
+
+    <!-- Right: list -->
+    <section class="card list-card" id="listCard">
+      <h3>Tadbirkorlar ro'yhati <span id="count" class="small"></span></h3>
+      <div class="small">To'lov muddati yaqinda bo'lganlar (<span id="dueCount">0</span>) vaqti yetganlar (<span id="overdueCount">0</span>).</div>
+      <div class="table-wrap">
+        <table id="clientTable">
+          <thead>
+            <tr><th>#</th><th>Ism</th><th>STIR</th><th>Telefon</th><th>Balans</th><th>Keyingi to'lov</th><th>Holat</th><th>Amallar</th></tr>
+          </thead>
+          <tbody id="clientTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hidden form card (keeps original IDs) -->
+    <div id="formCard" class="card hidden form-card">
+      <h3 id="formTitle">Yangi tadbirkor</h3>
+      <div class="form-grid">
+        <input id="c_name" type="text" placeholder="To'liq ism" />
+        <input id="c_stir" type="number" placeholder="STIR raqami" />
+        <input id="c_phone" type="number" placeholder="Telefon" />
+        <input id="c_kassa" type="text" placeholder="Kassa aparat raqami" />
+        <input id="c_modul" type="text" placeholder="Modul raqami" />
+        <input id="c_balance" type="number" placeholder="Balans (masalan 0)" />
+        <input id="c_next" type="date" placeholder="Keyingi to'lov sanasi (YYYY-MM-DD)" />
+        <input id="c_schedule" type="text" placeholder="To'lov jadvali (masalan: oyiga 100)" />
+      </div>
+      <div class="mt12">
+        <button class="btn" id="btnSaveClient">Saqlash</button>
+        <button class="btn ghost" id="btnCancelForm">Bekor qilish</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <div class="card footer-card">
+      <div><strong>Foydalanish:</strong> Ushbu sayt mahalliy foydalanish uchun mo'ljallangan. Ma'lumotlar brauzerning localStorage'ida saqlanadi.</div>
+    </div>
+  </footer>
+  <!-- LOGIN MODAL -->
+<div id="loginModal" class="modal active">
+  <div class="modal-content card">
+      <h2>Kirish</h2>
+      <p class="small">Admin parolingizni kiriting</p>
+
+      <input id="adminPassword" type="password" placeholder="Parol" class="input-full" />
+
+      <div style="margin-top:12px">
+          <button class="btn" onclick="doLogin()">Kirish</button>
+      </div>
+
+      <div class="small" style="margin-top:10px">
+        Standart parol: <b>admin123</b>
+      </div>
+  </div>
+</div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

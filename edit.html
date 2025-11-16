@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Tahrirlash</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="container card" style="margin-top:20px">
+    <h2>Tadbirkorni tahrirlash</h2>
+    <div id="editForm"></div>
+  </div>
+
+  <script src="assets/script.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const clients = loadClients();
+    const c = clients.find(x => x.id === id);
+
+    if(!c){
+        document.getElementById("editForm").innerHTML = "<div>Xatolik: mijoz topilmadi</div>";
+    } else {
+        document.getElementById("editForm").innerHTML = `
+          <div class="form-grid">
+            <input id="c_name" value="${c.name}" placeholder="To'liq ism">
+            <input id="c_phone" value="${c.phone}" placeholder="Telefon">
+            <input id="c_kassa" value="${c.kassa}" placeholder="Kassa raqami">
+            <input id="c_modul" value="${c.modul}" placeholder="Modul raqami">
+            <input id="c_balance" value="${c.balance}" type="number" placeholder="Balans">
+            <input id="c_next" value="${c.nextPaymentDate||''}" type="date">
+            <input id="c_schedule" value="${c.schedule}" placeholder="To'lov jadvali">
+          </div>
+          <button class="btn" onclick="saveEdit('${c.id}')">Saqlash</button>
+        `;
+    }
+
+    function saveEdit(id){
+        const idx = clients.findIndex(x => x.id === id);
+        clients[idx].name = document.getElementById("c_name").value;
+        clients[idx].phone = document.getElementById("c_phone").value;
+        clients[idx].kassa = document.getElementById("c_kassa").value;
+        clients[idx].modul = document.getElementById("c_modul").value;
+        clients[idx].balance = Number(document.getElementById("c_balance").value);
+        clients[idx].nextPaymentDate = document.getElementById("c_next").value;
+        clients[idx].schedule = document.getElementById("c_schedule").value;
+
+        saveClients(clients);
+        alert("Ma'lumot saqlandi!");
+    }
+  </script>
+</body>
+</html>

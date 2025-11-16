@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Yangi tadbirkor qo'shish</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="container card" style="margin-top:20px">
+    <h2>Yangi tadbirkor qo‘shish</h2>
+    <div id="addForm">
+      <div class="form-grid">
+        <input id="c_name" placeholder="To‘liq ism">
+        <input id="c_phone" placeholder="Telefon">
+        <input id="c_kassa" placeholder="Kassa raqami">
+        <input id="c_modul" placeholder="Modul raqami">
+        <input id="c_balance" type="number" placeholder="Balans">
+        <input id="c_next" type="date" placeholder="Keyingi to‘lov sanasi">
+        <input id="c_schedule" placeholder="To‘lov jadvali">
+      </div>
+
+      <button class="btn" onclick="saveNew()">Saqlash</button>
+    </div>
+  </div>
+
+  <script src="assets/script.js"></script>
+  <script>
+    function saveNew(){
+      const clients = loadClients();
+
+      const obj = {
+        id: 'c' + Date.now(),
+        name: document.getElementById("c_name").value.trim(),
+        phone: document.getElementById("c_phone").value.trim(),
+        kassa: document.getElementById("c_kassa").value.trim(),
+        modul: document.getElementById("c_modul").value.trim(),
+        balance: Number(document.getElementById("c_balance").value),
+        nextPaymentDate: document.getElementById("c_next").value,
+        schedule: document.getElementById("c_schedule").value,
+        active: true,
+        created: new Date().toISOString()
+      };
+
+      clients.unshift(obj);
+      saveClients(clients);
+
+      alert("Yangi tadbirkor qo‘shildi!");
+    }
+  </script>
+
+</body>
+</html>

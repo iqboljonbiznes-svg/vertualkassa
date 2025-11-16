@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client tafsiloti — Kassa</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span>Kassa — Tadbirkor tafsiloti</span></div>
+  </header>
+  <main class="container">
+    <div id="detail" class="card detail-card">
+      <h2 id="detailName">Yuklanmoqda...</h2>
+      <div class="small">Telefon: <span id="detailPhone">-</span></div>
+      <div class="small">Balans: <strong id="detailBalance">0</strong></div>
+      <div class="small">Keyingi to'lov sanasi: <span id="detailNextPay">-</span></div>
+
+      <div style="margin-top:12px">
+        <button class="btn" id="btnChargeDetail">Abonent to'lov qo'shish</button>
+        <button class="btn ghost" id="btnAdvance">Oyga surish (keyingi muddat)</button>
+        <button class="btn ghost" id="btnClose">Yopish</button>
+      </div>
+
+      <div id="history" style="margin-top:12px">
+        <h4>To'lovlar tarixi</h4>
+        <table id="historyTable"><thead><tr><th>Sana</th><th>Summa</th></tr></thead><tbody id="paymentHistory"></tbody></table>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="card footer-card small">Close this window when done.</div>
+  </footer>
+
+<script src="../assets/script.js"></script>
+</body>
+</html>
